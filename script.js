@@ -14,55 +14,65 @@ document.addEventListener('DOMContentLoaded', () => {
   // Reveal on scroll
   const reveals = document.querySelectorAll('.reveal');
   const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
+    entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        // Stagger slightly
-        setTimeout(() => {
-          entry.target.classList.add('visible');
-        }, (i % 4) * 80);
+        entry.target.classList.add('visible');
         revealObserver.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
+  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
   reveals.forEach(el => revealObserver.observe(el));
 
-  // Accordion directions
+  // Accordion
   document.querySelectorAll('.direction-trigger').forEach(btn => {
     btn.addEventListener('click', () => {
       const item = btn.closest('.direction-item');
       const isOpen = item.classList.contains('open');
-
-      // Close others (optional — single open)
       document.querySelectorAll('.direction-item.open').forEach(openItem => {
         if (openItem !== item) {
           openItem.classList.remove('open');
           openItem.querySelector('.direction-trigger').setAttribute('aria-expanded', 'false');
         }
       });
-
       item.classList.toggle('open', !isOpen);
-      btn.setAttribute('aria-expanded', !isOpen);
+      btn.setAttribute('aria-expanded', String(!isOpen));
     });
   });
 
-  // Plants drag scroll
+  // Plants horizontal drag (mouse + touch)
   const scrollEl = document.getElementById('plantsScroll');
   if (scrollEl) {
-    let isDown = false, startX, scrollLeft;
-    scrollEl.addEventListener('mousedown', (e) => {
+    let isDown = false;
+    let startX = 0;
+    let scrollLeft = 0;
+
+    const start = (x) => {
       isDown = true;
-      startX = e.pageX - scrollEl.offsetLeft;
+      startX = x - scrollEl.offsetLeft;
       scrollLeft = scrollEl.scrollLeft;
-    });
-    scrollEl.addEventListener('mouseleave', () => { isDown = false; });
-    scrollEl.addEventListener('mouseup', () => { isDown = false; });
-    scrollEl.addEventListener('mousemove', (e) => {
+      scrollEl.style.cursor = 'grabbing';
+      scrollEl.style.userSelect = 'none';
+    };
+    const move = (x) => {
       if (!isDown) return;
-      e.preventDefault();
-      const x = e.pageX - scrollEl.offsetLeft;
-      scrollEl.scrollLeft = scrollLeft - (x - startX) * 1.5;
-    });
+      const walk = (x - scrollEl.offsetLeft - startX) * 1.6;
+      scrollEl.scrollLeft = scrollLeft - walk;
+    };
+    const end = () => {
+      isDown = false;
+      scrollEl.style.cursor = 'grab';
+      scrollEl.style.userSelect = '';
+    };
+
+    scrollEl.addEventListener('mousedown', (e) => { e.preventDefault(); start(e.pageX); });
+    window.addEventListener('mousemove', (e) => move(e.pageX));
+    window.addEventListener('mouseup', end);
+
+    scrollEl.addEventListener('touchstart', (e) => start(e.touches[0].pageX), { passive: true });
+    scrollEl.addEventListener('touchmove', (e) => move(e.touches[0].pageX), { passive: true });
+    scrollEl.addEventListener('touchend', end);
+
+    scrollEl.style.cursor = 'grab';
   }
 
   // Nav solid on scroll
