@@ -95,17 +95,17 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'Хризалидокарпус',
       tag: 'Интерьер',
       size: 'H 3–5 м · холл / атриум',
-      price: 'от ¥2 800',
+      price: 'от ¥1 200',
       img: 'areca-lobby.jpg',
       desc: 'Классическая пальма для холлов и ресепшенов. Любит рассеянный свет, хорошо держит форму в кондиционированных помещениях.'
     },
     'date-canary': {
       title: 'Финиковая канарская',
       tag: 'Кадка / Улица',
-      size: 'ствол ~1,5 м',
-      price: '¥6 480',
+      size: 'ствол 4–6 м',
+      price: '¥2 500–3 800',
       img: 'date-canary.jpg',
-      desc: 'Крупномер с мощным стволом. Подходит для входных групп и открытых пространств. EXW, цена за экземпляр указанного размера.'
+      desc: 'Финик канарский (серебристый). Ствол 4 м — ¥2 500, 5 м — ¥3 200, 6 м — ¥3 800. EXW.'
     },
     trachy: {
       title: 'Трахикарпус Форчуна',
@@ -118,10 +118,10 @@ document.addEventListener('DOMContentLoaded', () => {
     phoenix: {
       title: 'Финиковая (Phoenix)',
       tag: 'Улица',
-      size: 'крупномер',
-      price: 'от ¥3 200',
+      size: 'ствол 4–6 м',
+      price: '¥2 500–3 800',
       img: 'phoenix.jpg',
-      desc: 'Классическая финиковая пальма для аллей и парадных зон. Размер и цена зависят от высоты ствола.'
+      desc: 'Финик канарский. Ствол 4 м — ¥2 500, 5 м — ¥3 200, 6 м — ¥3 800. Для аллей и парадных зон.'
     },
     'olive-tree': {
       title: 'Олива-дерево',
@@ -211,13 +211,21 @@ document.addEventListener('DOMContentLoaded', () => {
       img: 'livistona-licuala.jpg',
       desc: 'Веерные пальмы для интерьеров. Теневыносливые позиции из каталога.'
     },
-    roystonea: {
-      title: 'Roystonea (королевская)',
+    washingtonia: {
+      title: 'Вашингтония (веерная)',
       tag: 'Улица',
-      size: 'крупномер',
-      price: 'от ¥4 500',
+      size: 'ствол 4–5 м',
+      price: '¥2 300–2 500',
       img: 'roystonea.jpg',
-      desc: 'Высокая стройная пальма для парадных зон и курортных объектов.'
+      desc: 'Веерная пальма. Ствол 4 м — ¥2 300, ствол 5 м — ¥2 500. Для аллей и открытых пространств.'
+    },
+    coconut: {
+      title: 'Кокосовая (Хайнань)',
+      tag: 'Улица',
+      size: 'ствол 3–4 м',
+      price: '¥2 200',
+      img: 'coconut.jpg',
+      desc: 'Кокосовая пальма с Хайнаня. Ствол 3–4 м — ¥2 200 за экземпляр.'
     }
   };
 
@@ -240,6 +248,13 @@ document.addEventListener('DOMContentLoaded', () => {
       modal.hidden = true;
       document.body.style.overflow = '';
     };
+
+    document.querySelectorAll('.plant-link[data-plant]').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openModal(el.dataset.plant);
+      });
+    });
 
     document.querySelectorAll('.plant-card[data-plant]').forEach(card => {
       card.addEventListener('click', () => {
