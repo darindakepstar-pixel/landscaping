@@ -253,6 +253,46 @@ document.addEventListener('DOMContentLoaded', () => {
       price: '¥2 200',
       img: 'coconut.jpg',
       desc: 'Кокосовая пальма с Хайнаня. Ствол 3–4 м — ¥2 200 за экземпляр.'
+    },
+    butia: {
+      title: 'Бутия (Butia capitata)',
+      tag: 'Улица',
+      size: 'крупномер',
+      price: '¥1 800',
+      img: 'phoenix.jpg',
+      desc: 'Butia capitata (布迪椰子). EXW ¥1 800 — прайс «Рекомендуемые растения». Устойчива к жаре, для открытых пространств.'
+    },
+    cycas: {
+      title: 'Цикас (саговник)',
+      tag: 'Кадка / Улица',
+      size: 'по размеру',
+      price: 'по запросу',
+      img: 'trachy-close.jpg',
+      desc: 'Cycas revoluta (苏铁). Классический архитектурный акцент. Цена зависит от диаметра ствола и возраста — уточняем под заказ.'
+    },
+    rhapis: {
+      title: 'Рапис тонкий',
+      tag: 'Интерьер',
+      size: 'Ø18 см',
+      price: '¥30',
+      img: 'livistona-licuala.jpg',
+      desc: 'Rhapis gracilis (细叶棕竹). EXW ¥30, Ø18 см — прайс «Рекомендуемые растения». Для холлов и офисов.'
+    },
+    licuala: {
+      title: 'Ликуала хайнаньская',
+      tag: 'Интерьер',
+      size: 'Ø16 см',
+      price: '¥34',
+      img: 'livistona-licuala.jpg',
+      desc: 'Licuala hainanensis (一加仑刺轴榈). EXW ¥34, Ø16 см. Веерный лист — сильный интерьерный акцент.'
+    },
+    filifera: {
+      title: 'Вашингтония filifera',
+      tag: 'Улица',
+      size: 'P 1,5 м · ствол 30 см',
+      price: '¥2 100',
+      img: 'roystonea.jpg',
+      desc: 'Washingtonia filifera (丝葵 / 老人葵). EXW ¥2 100 — прайс деревьев. Веерная пальма для аллей.'
     }
   };
 
@@ -277,28 +317,28 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // Cards in carousel
-    document.querySelectorAll('.plant-card[data-plant]').forEach(card => {
-      card.addEventListener('click', () => {
-        if (wasDragged) {
-          wasDragged = false;
-          return;
-        }
+    // Event delegation — works for all cards and accordion names
+    document.addEventListener('click', (e) => {
+      const card = e.target.closest('.plant-card[data-plant]');
+      if (card) {
+        if (card.closest('.plants-scroll')?.classList.contains('is-dragging')) return;
         openModal(card.dataset.plant);
-      });
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openModal(card.dataset.plant);
-        }
-      });
-    });
-
-    // Names in accordion lists
-    document.querySelectorAll('.plant-link[data-plant]').forEach(el => {
-      el.addEventListener('click', (e) => {
+        return;
+      }
+      const link = e.target.closest('.plant-link[data-plant]');
+      if (link) {
+        e.preventDefault();
         e.stopPropagation();
-        openModal(el.dataset.plant);
-      });
+        openModal(link.dataset.plant);
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const card = e.target.closest('.plant-card[data-plant]');
+      if (card) {
+        e.preventDefault();
+        openModal(card.dataset.plant);
+      }
     });
 
     modal.querySelectorAll('[data-close]').forEach(el => {
