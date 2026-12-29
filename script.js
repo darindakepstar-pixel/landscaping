@@ -129,10 +129,10 @@ document.addEventListener('DOMContentLoaded', () => {
     'date-canary': {
       title: 'Финиковая канарская',
       tag: 'Кадка / Улица',
-      size: 'ствол 4–6 м',
-      price: '¥2 500–3 800',
+      size: '¥7 000 за 1 м ствола',
+      price: 'от ¥7 000',
       img: 'date-canary.jpg',
-      desc: 'Финик канарский (серебристый). Ствол 4 м — ¥2 500, 5 м — ¥3 200, 6 м — ¥3 800. EXW.'
+      desc: 'Phoenix canariensis (加拿利海枣). Цена EXW: ¥7 000 за 1 метр ствола — прайс «Рекомендуемые растения».'
     },
     trachy: {
       title: 'Трахикарпус Форчуна',
@@ -145,10 +145,10 @@ document.addEventListener('DOMContentLoaded', () => {
     phoenix: {
       title: 'Финиковая (Phoenix)',
       tag: 'Улица',
-      size: 'ствол 4–6 м',
-      price: '¥2 500–3 800',
+      size: '¥7 000 за 1 м ствола',
+      price: 'от ¥7 000',
       img: 'phoenix.jpg',
-      desc: 'Финик канарский. Ствол 4 м — ¥2 500, 5 м — ¥3 200, 6 м — ¥3 800. Для аллей и парадных зон.'
+      desc: 'Phoenix canariensis. EXW ¥7 000 / 1 м ствола (прайс «Рекомендуемые растения»).'
     },
     'olive-tree': {
       title: 'Олива-дерево',
@@ -177,10 +177,10 @@ document.addEventListener('DOMContentLoaded', () => {
     podocarpus: {
       title: 'Подокарпус',
       tag: 'Улица',
-      size: 'формированный (облака)',
-      price: 'от ¥850',
+      size: 'формированный',
+      price: 'по размеру',
       img: 'podocarpus-cloud.jpg',
-      desc: 'Формированное хвойное с «облачной» кроной. Акцент в садах и у входных групп.'
+      desc: 'Podocarpus macrophyllus (罗汉松). Крупный экземпляр в прайсе — ¥62 000. Цена зависит от размера и формы.'
     },
     pyracantha: {
       title: 'Пираканта',
@@ -194,9 +194,9 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'Олеандр',
       tag: 'Улица',
       size: 'цветущий',
-      price: 'от ¥45',
+      price: '¥15',
       img: 'oleander.jpg',
-      desc: 'Жаростойкий цветущий кустарник. Хорошо чувствует себя на солнце Баку.'
+      desc: 'Nerium oleander. EXW ¥15 (прайс «Рекомендуемые растения»). Жаростойкий, для солнца Баку.'
     },
     plumeria: {
       title: 'Плюмерия',
@@ -233,18 +233,18 @@ document.addEventListener('DOMContentLoaded', () => {
     livistona: {
       title: 'Ливистона / Ликуала / Рапис',
       tag: 'Интерьер',
-      size: 'веерные · Ø16–18 см',
-      price: '¥34,5–39,1',
+      size: 'Ø12–18 см',
+      price: '¥12,5–34',
       img: 'livistona-licuala.jpg',
-      desc: 'Веерные пальмы для интерьеров. Рапис Ø18 см — ¥34,5; ликуала Ø16 см — ¥39,1.'
+      desc: 'Livistona Ø12 — ¥12,5; Licuala hainanensis Ø16 — ¥34; Rhapis gracilis Ø18 — ¥30. EXW, прайс «Рекомендуемые растения».'
     },
     washingtonia: {
-      title: 'Вашингтония (веерная)',
+      title: 'Вашингтония robusta',
       tag: 'Улица',
-      size: 'ствол 4–5 м',
-      price: '¥2 300–2 500',
+      size: 'крупномер',
+      price: '¥2 800',
       img: 'roystonea.jpg',
-      desc: 'Веерная пальма. Ствол 4 м — ¥2 300, ствол 5 м — ¥2 500. Для аллей и открытых пространств.'
+      desc: 'Washingtonia robusta (大丝葵). EXW ¥2 800 — прайс «Рекомендуемые растения». Для аллей и открытых пространств.'
     },
     coconut: {
       title: 'Кокосовая (Хайнань)',
