@@ -363,7 +363,8 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center center;
+  object-position: center 55%;
+  transform: none;
 }
 .palms-bg-overlay {
   position: absolute;
@@ -547,4 +548,24 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 .plant-link strong {
   color: #1a3d2e;
+}
+
+.plants-scroll {
+  cursor: grab;
+  scroll-behavior: auto;
+  -webkit-overflow-scrolling: touch;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.plants-scroll.is-dragging {
+  cursor: grabbing;
+  scroll-behavior: auto;
+}
+.plants-scroll.is-dragging .plant-card {
+  pointer-events: none;
+}
+.plant-card img {
+  -webkit-user-drag: none;
+  user-select: none;
+  pointer-events: none;
 }

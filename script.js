@@ -39,44 +39,71 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Plants horizontal drag (mouse + touch)
+  // —— Horizontal plant carousel: mouse drag + wheel + touch ——
   const scrollEl = document.getElementById('plantsScroll');
+  let wasDragged = false;
+
   if (scrollEl) {
     let isDown = false;
     let startX = 0;
-    let scrollLeft = 0;
-    let dragDist = 0;
-
-    const start = (x) => {
-      isDown = true;
-      dragDist = 0;
-      startX = x - scrollEl.offsetLeft;
-      scrollLeft = scrollEl.scrollLeft;
-      scrollEl.style.cursor = 'grabbing';
-      scrollEl.style.userSelect = 'none';
-    };
-    const move = (x, dx) => {
-      if (!isDown) return;
-      dragDist += Math.abs(dx || 0);
-      const walk = (x - scrollEl.offsetLeft - startX) * 1.6;
-      scrollEl.scrollLeft = scrollLeft - walk;
-    };
-    const end = () => {
-      if (dragDist > 8) scrollEl.dataset.dragged = '1';
-      isDown = false;
-      scrollEl.style.cursor = 'grab';
-      scrollEl.style.userSelect = '';
-    };
-
-    scrollEl.addEventListener('mousedown', (e) => { e.preventDefault(); start(e.pageX); });
-    window.addEventListener('mousemove', (e) => move(e.pageX, e.movementX));
-    window.addEventListener('mouseup', end);
-
-    scrollEl.addEventListener('touchstart', (e) => start(e.touches[0].pageX), { passive: true });
-    scrollEl.addEventListener('touchmove', (e) => move(e.touches[0].pageX, 0), { passive: true });
-    scrollEl.addEventListener('touchend', end);
+    let startScroll = 0;
 
     scrollEl.style.cursor = 'grab';
+
+    // Prevent native image drag
+    scrollEl.querySelectorAll('img').forEach(img => {
+      img.addEventListener('dragstart', e => e.preventDefault());
+      img.setAttribute('draggable', 'false');
+    });
+
+    const onDown = (clientX) => {
+      isDown = true;
+      wasDragged = false;
+      startX = clientX;
+      startScroll = scrollEl.scrollLeft;
+      scrollEl.style.cursor = 'grabbing';
+      scrollEl.classList.add('is-dragging');
+    };
+
+    const onMove = (clientX) => {
+      if (!isDown) return;
+      const dx = clientX - startX;
+      if (Math.abs(dx) > 5) wasDragged = true;
+      scrollEl.scrollLeft = startScroll - dx;
+    };
+
+    const onUp = () => {
+      if (!isDown) return;
+      isDown = false;
+      scrollEl.style.cursor = 'grab';
+      scrollEl.classList.remove('is-dragging');
+    };
+
+    scrollEl.addEventListener('mousedown', (e) => {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      onDown(e.clientX);
+    });
+    window.addEventListener('mousemove', (e) => onMove(e.clientX));
+    window.addEventListener('mouseup', onUp);
+    window.addEventListener('mouseleave', onUp);
+
+    // Touch
+    scrollEl.addEventListener('touchstart', (e) => {
+      onDown(e.touches[0].clientX);
+    }, { passive: true });
+    scrollEl.addEventListener('touchmove', (e) => {
+      onMove(e.touches[0].clientX);
+    }, { passive: true });
+    scrollEl.addEventListener('touchend', onUp);
+
+    // Mouse wheel → horizontal
+    scrollEl.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        e.preventDefault();
+        scrollEl.scrollLeft += e.deltaY;
+      }
+    }, { passive: false });
   }
 
   // Nav solid on scroll
@@ -89,7 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Plant modal data
+  // Plant modal data — prices from supplier tables
   const plantData = {
     chrysalido: {
       title: 'Хризалидокарпус',
@@ -129,7 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
       size: 'H 2–3,5 м · штамб',
       price: 'от ¥40,3',
       img: 'olive-tree.jpg',
-      desc: 'Штамбовая олива для открытого грунта. Средиземноморский акцент у въездов, террас и в жилых комплексах.'
+      desc: 'Штамбовая олива для открытого грунта. Средиземноморский акцент у въездов, террас и в жилых комплексах. Цена за 15 шт/коробка в прайсе питомника — уточняйте крупномер.'
     },
     'olive-pot': {
       title: 'Олива в кадке',
@@ -158,10 +185,10 @@ document.addEventListener('DOMContentLoaded', () => {
     pyracantha: {
       title: 'Пираканта',
       tag: 'Улица',
-      size: 'ягоды · изгородь',
-      price: '¥0,65',
+      size: 'ягоды · изгородь / куст',
+      price: 'от ¥28',
       img: 'pyracantha.jpg',
-      desc: 'Яркие ягоды осенью–зимой. Используется в живых изгородях и миксбордерах.'
+      desc: 'Яркие ягоды осенью–зимой. Используется в живых изгородях и миксбордерах. Цена зависит от размера саженца; крупный сформированный куст — по запросу.'
     },
     oleander: {
       title: 'Олеандр',
@@ -204,12 +231,12 @@ document.addEventListener('DOMContentLoaded', () => {
       desc: 'Классика формованных изгородей и бордюров. Плотная зелёная масса круглый год.'
     },
     livistona: {
-      title: 'Ливистона / Ликуала',
+      title: 'Ливистона / Ликуала / Рапис',
       tag: 'Интерьер',
       size: 'веерные · Ø16–18 см',
       price: '¥34,5–39,1',
       img: 'livistona-licuala.jpg',
-      desc: 'Веерные пальмы для интерьеров. Теневыносливые позиции из каталога.'
+      desc: 'Веерные пальмы для интерьеров. Рапис Ø18 см — ¥34,5; ликуала Ø16 см — ¥39,1.'
     },
     washingtonia: {
       title: 'Вашингтония (веерная)',
@@ -249,17 +276,11 @@ document.addEventListener('DOMContentLoaded', () => {
       document.body.style.overflow = '';
     };
 
-    document.querySelectorAll('.plant-link[data-plant]').forEach(el => {
-      el.addEventListener('click', (e) => {
-        e.stopPropagation();
-        openModal(el.dataset.plant);
-      });
-    });
-
+    // Cards in carousel
     document.querySelectorAll('.plant-card[data-plant]').forEach(card => {
       card.addEventListener('click', () => {
-        if (scrollEl && scrollEl.dataset.dragged === '1') {
-          scrollEl.dataset.dragged = '0';
+        if (wasDragged) {
+          wasDragged = false;
           return;
         }
         openModal(card.dataset.plant);
@@ -269,6 +290,14 @@ document.addEventListener('DOMContentLoaded', () => {
           e.preventDefault();
           openModal(card.dataset.plant);
         }
+      });
+    });
+
+    // Names in accordion lists
+    document.querySelectorAll('.plant-link[data-plant]').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openModal(el.dataset.plant);
       });
     });
 
